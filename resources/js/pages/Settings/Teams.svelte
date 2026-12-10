@@ -21,7 +21,7 @@
                 <Status>{flash.status}</Status>
             {/if}
             <ul class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                {#each teams as team (team.id)}
+                {#each teams!.all as team (team.id)}
                     <li class="flex items-center justify-between gap-4 py-3">
                         <Link href={routes.settings.teams.show({ team: team.id })} class="font-medium underline-offset-4 hover:underline">
                             {team.name}
