@@ -82,4 +82,4 @@ A list from a paginator reads `posts.data`. Its page links are in `posts.links`,
 
 ## Checking
 
-`npm run check` type-checks the server with `tsc` and the pages with `svelte-check` (two TypeScript configurations: `tsconfig.json` and `resources/js/tsconfig.json`), and lints, templates included. svelte-check does not run on TypeScript 7 yet, so this application uses TypeScript 6. `npm run build` builds the client and the server-rendering bundle. Tests check pages with `assertInertia` (see the `testing-mimar-apps` skill).
+`npm run check` type-checks the server with `tsc` and the pages with `svelte-check` (two TypeScript configurations: `tsconfig.json` and `resources/js/tsconfig.json`), and lints, templates included. svelte-check does not run on TypeScript 7 yet, so this application uses TypeScript 6. Svelte compiler options go in `svelte.config.js`, which the Vite plugin and svelte-check both read, not in `vite.config.ts`. `npm run build` builds the client and the server-rendering bundle. Tests check pages with `assertInertia` (see the `testing-mimar-apps` skill).

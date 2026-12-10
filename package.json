@@ -20,7 +20,7 @@
         "build": "vite build && vite build --ssr",
         "start": "node main.ts",
         "test": "mimar test",
-        "check": "mimar types && tsc --noEmit && svelte-check --tsconfig resources/js/tsconfig.json --fail-on-warnings && biome check ."
+        "check": "mimar types && tsc --noEmit && svelte-check --config svelte.config.js --tsconfig resources/js/tsconfig.json --fail-on-warnings && biome check ."
     },
     "dependencies": {
         "@inertiajs/svelte": "^3.11.0",
