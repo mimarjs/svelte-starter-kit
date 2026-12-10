@@ -1,17 +1,10 @@
-// The page components, by the name a handler renders: inertia.render('Auth/Login') is pages/Auth/Login.tsx.
-import type { ResolvedComponent } from '@inertiajs/react'
+// The page components, by the name a handler renders: inertia.render('Auth/Login') is pages/Auth/Login.svelte.
+import type { ResolvedComponent } from '@inertiajs/svelte'
 
-const pages = import.meta.glob<{ default: ResolvedComponent }>('./pages/**/*.tsx', { eager: true })
+const pages = import.meta.glob<ResolvedComponent>('./pages/**/*.svelte', { eager: true })
 
-export function page(name: string): { default: ResolvedComponent } {
-    const found = pages[`./pages/${name}.tsx`]
-    if (found === undefined) throw new Error(`There is no page ${name}: add resources/js/pages/${name}.tsx.`)
+export function page(name: string): ResolvedComponent {
+    const found = pages[`./pages/${name}.svelte`]
+    if (found === undefined) throw new Error(`There is no page ${name}: add resources/js/pages/${name}.svelte.`)
     return found
-}
-
-const appName = import.meta.env.VITE_APP_NAME || 'Mimar'
-
-/** The document's title: the page's own, then the application's name. */
-export function title(pageTitle: string): string {
-    return pageTitle ? `${pageTitle} · ${appName}` : appName
 }
