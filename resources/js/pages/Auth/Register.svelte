@@ -2,6 +2,7 @@
     import { Form } from '@inertiajs/svelte'
     import { routes } from 'app/generated/routes'
     import Button from 'app/resources/js/components/Button.svelte'
+    import SocialLogin from 'app/resources/js/components/SocialLogin.svelte' // @social-login
     import TextField from 'app/resources/js/components/TextField.svelte'
     import TextLink from 'app/resources/js/components/TextLink.svelte'
     import AuthLayout from 'app/resources/js/layouts/AuthLayout.svelte'
@@ -11,6 +12,9 @@
     {#snippet footer()}
         Already have an account? <TextLink href={routes.auth.login.create()}>Sign in</TextLink>
     {/snippet}
+    <!-- @social-login -->
+    <SocialLogin />
+    <!-- @end -->
     <Form action={routes.auth.register.store()} resetOnSuccess={['password', 'passwordConfirmation']} class="grid gap-5">
         {#snippet children({ errors, processing })}
             <TextField label="Name" name="name" autocomplete="name" required autofocus error={errors.name} />

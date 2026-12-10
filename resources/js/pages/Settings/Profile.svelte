@@ -52,7 +52,15 @@
             class="grid gap-5"
         >
             {#snippet children({ errors, processing })}
+                <!-- @social-login -->
+                {#if auth.hasPassword}
+                    <TextField label="Password" name="password" type="password" autocomplete="current-password" required error={errors.password} />
+                {/if}
+                <!-- @else -->
+                <!--
                 <TextField label="Password" name="password" type="password" autocomplete="current-password" required error={errors.password} />
+                -->
+                <!-- @end -->
                 <div>
                     <Button variant="danger" disabled={processing}>Delete the account</Button>
                 </div>

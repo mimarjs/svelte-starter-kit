@@ -4,6 +4,7 @@
     import { routes } from 'app/generated/routes'
     import type { create } from 'app/http/handlers/auth/login'
     import Button from 'app/resources/js/components/Button.svelte'
+    import SocialLogin from 'app/resources/js/components/SocialLogin.svelte' // @social-login
     import Status from 'app/resources/js/components/Status.svelte'
     import TextField from 'app/resources/js/components/TextField.svelte'
     import TextLink from 'app/resources/js/components/TextLink.svelte'
@@ -21,6 +22,9 @@
             <Status>{flash.status}</Status>
         </div>
     {/if}
+    <!-- @social-login -->
+    <SocialLogin />
+    <!-- @end -->
     <Form action={routes.auth.login.store()} resetOnError={['password']} class="grid gap-5">
         {#snippet children({ errors, processing })}
             <TextField label="Email address" name="email" type="email" autocomplete="email" required autofocus error={errors.email} />
